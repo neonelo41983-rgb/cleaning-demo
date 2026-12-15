@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Cleaning — Home Cleaning in Winnipeg</title>
+    <meta name="description" content="Cleaning — local home cleaning in Winnipeg. Standard, deep, move-in/move-out and Airbnb turnover cleaning. Book online in a minute." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #faf5ec;
+        --bg-soft: #f3ecdc;
+        --surface: #fffdf8;
+        --ink: #22312a;
+        --ink-soft: #55645b;
+        --green: #1f4033;
+        --green-2: #2f5d47;
+        --sand: #e3d5b8;
+        --sand-deep: #c9ae7e;
+        --line: #e0d5bd;
+        --accent-ink: #fdf9f0;
+        --shadow: 0 10px 30px rgba(31, 64, 51, 0.10);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #13211a;
+          --bg-soft: #182b21;
+          --surface: #1d3327;
+          --ink: #f2ecdc;
+          --ink-soft: #bcc8ba;
+          --green: #dcebd9;
+          --green-2: #9fc7a8;
+          --sand: #3a4a3a;
+          --sand-deep: #c9ae7e;
+          --line: #33503f;
+          --accent-ink: #13211a;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .serif { font-family: "Playfair Display", Georgia, serif; }
+      img { max-width: 100%; display: block; }
+      a { color: var(--green-2); }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        height: 92svh;
+        min-height: 480px;
+        max-height: 900px;
+        overflow: hidden;
+        background: #1f4033;
+      }
+      .hero video {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+      }
+      .hero::after {
+        content: "";
+        position: absolute; inset: 0;
+        background: linear-gradient(to bottom, rgba(20, 38, 29, 0.25), rgba(20, 38, 29, 0.05) 40%, rgba(20, 38, 29, 0.45));
+      }
+      .hero-brand {
+        position: absolute; inset: 0;
+        z-index: 1;
+        display: flex; align-items: center; justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .hero-brand h1 {
+        margin: 0;
+        color: #fdf9f0;
+        font-size: clamp(2.6rem, 9vw, 5.2rem);
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        line-height: 1.08;
+        text-shadow: 0 2px 24px rgba(10, 25, 17, 0.55);
+      }
+
+      /* ---------- Intro under video ---------- */
+      .intro {
+        text-align: center;
+        padding: 2.6rem 1.25rem 0.5rem;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .intro p {
+        font-size: 1.2rem;
+        margin: 0 0 0.4rem;
+      }
+      .intro .slots {
+        display: inline-block;
+        margin: 0.4rem 0 1.4rem;
+        padding: 0.35rem 0.9rem;
+        border: 1px solid var(--sand-deep);
+        border-radius: 999px;
+        color: var(--green-2);
+        font-weight: 700;
+        font-size: 0.95rem;
+        background: var(--bg-soft);
+      }
+      .cta-row {
+        display: flex; flex-wrap: wrap; gap: 0.8rem;
+        justify-content: center;
+      }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 52px;
+        padding: 0.8rem 2rem;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 1.02rem;
+        text-decoration: none;
+        border: 2px solid var(--green);
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      }
+      .btn-primary { background: var(--green); color: var(--accent-ink); }
+      .btn-primary:hover { background: var(--green-2); border-color: var(--green-2); }
+      .btn-ghost { background: transparent; color: var(--green); }
+      .btn-ghost:hover { background: var(--bg-soft); }
+      .btn:active { transform: scale(0.98); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 3.2rem 1.25rem; }
+      .wrap { max-width: 1080px; margin: 0 auto; }
+      .section-head { text-align: center; max-width: 640px; margin: 0 auto 2rem; }
+      .section-head h2 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        margin: 0 0 0.5rem;
+        color: var(--green);
+        font-weight: 600;
+      }
+      .section-head p { margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
+      .sample-note {
+        display: inline-block;
+        font-size: 0.8rem; font-weight: 700;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        color: var(--green-2);
+        border: 1px solid var(--line);
+        background: var(--bg-soft);
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        margin-top: 0.7rem;
+      }
+
+      /* ---------- Services ---------- */
+      .services-grid {
+        display: grid; gap: 1.1rem;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 640px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
+      .service-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.6rem 1.4rem;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column;
+      }
+      .service-card .icon {
+        width: 46px; height: 46px;
+        border-radius: 12px;
+        background: var(--bg-soft);
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 1rem;
+      }
+      .service-card .icon svg { width: 24px; height: 24px; stroke: var(--green-2); }
+      .service-card h3 { margin: 0 0 0.35rem; font-size: 1.3rem; color: var(--green); font-weight: 600; }
+      .service-card p { margin: 0 0 1.1rem; color: var(--ink-soft); flex: 1; }
+      .price { font-size: 0.95rem; color: var(--ink-soft); }
+      .price strong {
+        display: block;
+        font-size: 1.7rem;
+        color: var(--ink);
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+      }
+      .service-card .book-link {
+        margin-top: 1rem;
+        font-weight: 800;
+        text-decoration: none;
+        color: var(--green-2);
+        min-height: 36px;
+        display: inline-flex; align-items: center;
+      }
+      .service-card .book-link:hover { text-decoration: underline; }
+
+      /* ---------- Included ---------- */
+      .included { background: var(--bg-soft); }
+      .included-grid {
+        display: grid; gap: 1rem;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 640px) { .included-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1024px) { .included-grid { grid-template-columns: repeat(3, 1fr); } }
+      .included-item {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.3rem 1.3rem 1.3rem 1.1rem;
+        display: flex; gap: 0.9rem; align-items: flex-start;
+      }
+      .included-item .check {
+        flex: 0 0 auto;
+        width: 30px; height: 30px;
+        border-radius: 50%;
+        background: var(--green);
+        display: flex; align-items: center; justify-content: center;
+        margin-top: 0.1rem;
+      }
+      .included-item .check svg { width: 16px; height: 16px; stroke: var(--accent-ink); }
+      .included-item h3 { margin: 0 0 0.2rem; font-size: 1.12rem; font-family: "Nunito Sans", sans-serif; font-weight: 800; color: var(--ink); }
+      .included-item p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+
+      /* ---------- Before / after ---------- */
+      .ba-grid { display: grid; gap: 1.4rem; grid-template-columns: 1fr; }
+      @media (min-width: 760px) { .ba-grid { grid-template-columns: 1fr 1fr; } }
+      .ba-pair h3 { text-align: center; margin: 0 0 0.8rem; font-size: 1.25rem; color: var(--green); font-weight: 600; }
+      .ba-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+      .ba-photo { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+      .ba-photo img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+      .ba-tag {
+        position: absolute; left: 0.6rem; bottom: 0.6rem;
+        background: rgba(20, 38, 29, 0.82);
+        color: #fdf9f0;
+        font-size: 0.78rem; font-weight: 800;
+        letter-spacing: 0.06em; text-transform: uppercase;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+      }
+      .ba-tag.after { background: var(--green); }
+
+      /* ---------- Reviews ---------- */
+      .reviews { background: var(--bg-soft); }
+      .reviews-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+      @media (min-width: 820px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+      .review-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+      }
+      .stars { color: var(--sand-deep); font-size: 1.05rem; letter-spacing: 0.15em; margin-bottom: 0.6rem; }
+      .review-card p { margin: 0 0 1rem; font-size: 1.02rem; }
+      .review-card .who { font-weight: 800; color: var(--green-2); font-size: 0.95rem; }
+      .review-card .who span { display: block; font-weight: 600; color: var(--ink-soft); font-size: 0.88rem; }
+
+      /* ---------- Booking ---------- */
+      .booking-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 1.8rem 1.4rem;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      @media (min-width: 640px) { .booking-card { padding: 2.2rem 2.4rem; } }
+      .field { margin-bottom: 1.1rem; }
+      .field label { display: block; font-weight: 800; margin-bottom: 0.4rem; font-size: 0.98rem; }
+      .field select, .field input {
+        width: 100%;
+        min-height: 52px;
+        padding: 0.7rem 0.9rem;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-size: 1rem;
+      }
+      .field select:focus, .field input:focus {
+        outline: 2px solid var(--green-2);
+        outline-offset: 1px;
+        border-color: var(--green-2);
+      }
+      .field-row { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+      @media (min-width: 560px) { .field-row { grid-template-columns: 1fr 1fr; } }
+      .booking-card .btn { width: 100%; }
+      .confirm-note { text-align: center; color: var(--ink-soft); margin: 0.9rem 0 0; font-size: 0.95rem; }
+      .booking-done {
+        display: none;
+        text-align: center;
+        padding: 1rem 0.4rem;
+      }
+      .booking-done .big-check {
+        width: 64px; height: 64px; margin: 0 auto 1rem;
+        border-radius: 50%;
+        background: var(--green);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .booking-done .big-check svg { width: 32px; height: 32px; stroke: var(--accent-ink); }
+      .booking-done h3 { margin: 0 0 0.5rem; font-size: 1.5rem; color: var(--green); }
+      .booking-done p { margin: 0 0 0.4rem; color: var(--ink-soft); }
+      .booking-done .summary { font-weight: 700; color: var(--ink); }
+
+      /* ---------- Gift cards ---------- */
+      .gift { background: var(--green); }
+      @media (prefers-color-scheme: dark) { .gift { background: #0e1c14; } }
+      .gift .section-head h2 { color: #fdf9f0; }
+      .gift .section-head p { color: #cfdcc9; }
+      .gift-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; max-width: 880px; margin: 0 auto; }
+      @media (min-width: 720px) { .gift-grid { grid-template-columns: repeat(3, 1fr); } }
+      .gift-card {
+        background: #fdf9f0;
+        color: #22312a;
+        border-radius: var(--radius);
+        padding: 1.7rem 1.4rem;
+        text-align: center;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+      }
+      .gift-card .amount {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 2.6rem; font-weight: 700;
+        color: #1f4033;
+        margin: 0.4rem 0 0.2rem;
+      }
+      .gift-card p { margin: 0 0 1.2rem; color: #55645b; font-size: 0.97rem; }
+      .gift-card .gift-icon { display: flex; justify-content: center; }
+      .gift-card .gift-icon svg { width: 30px; height: 30px; stroke: #2f5d47; }
+      .gift-card .btn { background: #1f4033; border-color: #1f4033; color: #fdf9f0; width: 100%; }
+      .gift-card .btn:hover { background: #2f5d47; border-color: #2f5d47; }
+      .gift-msg {
+        display: none;
+        max-width: 880px; margin: 1.2rem auto 0;
+        background: rgba(253, 249, 240, 0.12);
+        border: 1px solid rgba(253, 249, 240, 0.35);
+        color: #fdf9f0;
+        border-radius: 12px;
+        padding: 0.9rem 1.1rem;
+        text-align: center;
+      }
+
+      /* ---------- FAQ ---------- */
+      .faq-list { max-width: 720px; margin: 0 auto; }
+      details {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        margin-bottom: 0.8rem;
+        overflow: hidden;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 800;
+        font-size: 1.05rem;
+        padding: 1rem 1.2rem;
+        min-height: 52px;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        list-style: none;
+      }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; font-size: 1.4rem; color: var(--green-2); font-weight: 600; flex: 0 0 auto; }
+      details[open ] summary::after { content: "–"; }
+      details p { margin: 0; padding: 0 1.2rem 1.1rem; color: var(--ink-soft); }
+
+      /* ---------- Footer ---------- */
+      footer {
+        background: var(--bg-soft);
+        border-top: 1px solid var(--line);
+        padding: 2.6rem 1.25rem 2rem;
+        text-align: center;
+      }
+      footer .brand {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.7rem; font-weight: 600;
+        color: var(--green);
+        margin: 0 0 0.4rem;
+      }
+      footer p { margin: 0 0 1.2rem; color: var(--ink-soft); }
+      .social-row { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.6rem; }
+      .social-row a {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        min-height: 48px;
+        padding: 0.6rem 1.3rem;
+        border: 1.5px solid var(--green);
+        border-radius: 999px;
+        color: var(--green);
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .social-row a:hover { background: var(--surface); }
+      .social-row svg { width: 20px; height: 20px; fill: var(--green-2); }
+      .demo-line { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Hero: video with the brand name only -->
+    <header class="hero">
+      <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="asset1.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-brand">
+        <h1>Cleaning</h1>
+      </div>
+    </header>
+
+    <!-- Under the video -->
+    <div class="intro">
+      <p>Local home cleaning in Winnipeg.</p>
+      <span class="slots">Only a few December slots left</span>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#book">Book now</a>
+        <a class="btn btn-ghost" href="#prices">See prices</a>
+      </div>
+    </div>
+
+    <!-- Services & prices -->
+    <section id="prices">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Services &amp; prices</h2>
+          <p>Straightforward pricing, no surprises. Pick the clean that fits your home.</p>
+          <span class="sample-note">Sample prices — for demo</span>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <h3>Standard Clean</h3>
+            <p>Regular weekly or bi-weekly cleaning that keeps your home consistently fresh.</p>
+            <div class="price">from <strong>$120</strong></div>
+            <a class="book-link" href="#book" data-service="Standard Clean">Book this clean →</a>
+          </article>
+          <article class="service-card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.4l-1.7-4.6L6 9.2l4.3-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            </div>
+            <h3>Deep Clean</h3>
+            <p>Top to bottom, inside and out — the full reset your home deserves.</p>
+            <div class="price">from <strong>$220</strong></div>
+            <a class="book-link" href="#book" data-service="Deep Clean">Book this clean →</a>
+          </article>
+          <article class="service-card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+            </div>
+            <h3>Move-In / Move-Out</h3>
+            <p>Get your deposit back and hand over the keys stress-free.</p>
+            <div class="price">from <strong>$280</strong></div>
+            <a class="book-link" href="#book" data-service="Move-In / Move-Out">Book this clean →</a>
+          </article>
+          <article class="service-card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3"/><path d="M15.5 7.5l3 3"/></svg>
+            </div>
+            <h3>Airbnb Turnover</h3>
+            <p>Ready for the next guest the same day — linens, restock and a spotless finish.</p>
+            <div class="price">from <strong>$90</strong></div>
+            <a class="book-link" href="#book" data-service="Airbnb Turnover">Book this clean →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's included -->
+    <section class="included">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What's included</h2>
+          <p>Every clean covers the whole home — including the spots most services skip.</p>
+        </div>
+        <div class="included-grid">
+          <div class="included-item">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+            <div>
+              <h3>Kitchen, deep-cleaned</h3>
+              <p>Oven and fridge cleaned inside and out, cabinets wiped down, counters and sink polished.</p>
+            </div>
+          </div>
+          <div class="included-item">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+            <div>
+              <h3>Bathrooms, sanitized</h3>
+              <p>Shower, tub, toilet, mirrors and fixtures — scrubbed, disinfected and left shining.</p>
+            </div>
+          </div>
+          <div class="included-item">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+            <div>
+              <h3>Floors, vacuumed &amp; mopped</h3>
+              <p>Hardwood, tile, laminate and carpet — every floor finished, edges included.</p>
+            </div>
+          </div>
+          <div class="included-item">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+            <div>
+              <h3>Windows &amp; blinds</h3>
+              <p>Interior glass, sills and blinds dusted and wiped for a brighter room.</p>
+            </div>
+          </div>
+          <div class="included-item">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+            <div>
+              <h3>Dusting, every surface</h3>
+              <p>Shelves, baseboards, light fixtures and furniture — no surface left dusty.</p>
+            </div>
+          </div>
+          <div class="included-item">
+            <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+            <div>
+              <h3>The finishing touches</h3>
+              <p>Beds made, bins emptied, cushions straightened — a home that feels reset.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before & after -->
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Before &amp; after</h2>
+          <p>The difference a deep clean makes.</p>
+          <span class="sample-note">Sample photos</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-pair">
+            <h3>Kitchen</h3>
+            <div class="ba-photos">
+              <div class="ba-photo">
+                <img src="asset2.webp" alt="The kitchen before cleaning — dirty dishes and takeout containers piled on the counters, trash, muddy shoes and food scraps scattered across the floor" loading="lazy" />
+                <span class="ba-tag">Before</span>
+              </div>
+              <div class="ba-photo">
+                <img src="asset3.webp" alt="The same kitchen after cleaning — clear polished counters, a gleaming stove and sink, everything neatly in its place" loading="lazy" />
+                <span class="ba-tag after">After</span>
+              </div>
+            </div>
+          </div>
+          <div class="ba-pair">
+            <h3>Bathroom</h3>
+            <div class="ba-photos">
+              <div class="ba-photo">
+                <img src="asset4.webp" alt="The bathroom before cleaning — toilet paper scattered and unrolled across the floor, a dirty toilet with grime and marks, a stained tub and a smeared mirror" loading="lazy" />
+                <span class="ba-tag">Before</span>
+              </div>
+              <div class="ba-photo">
+                <img src="asset5.webp" alt="The same bathroom after cleaning — a spotless tub and toilet, folded towels and a tidy vanity" loading="lazy" />
+                <span class="ba-tag after">After</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What clients say</h2>
+          <span class="sample-note">Sample reviews — for demo</span>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Our kitchen hasn't looked this good since we moved in. The oven and fridge were spotless — inside and out."</p>
+            <div class="who">Sarah M. <span>River Heights</span></div>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"Booked a deep clean before family came to visit. On time, thorough, and the whole house smelled wonderful."</p>
+            <div class="who">Daniel K. <span>St. Boniface</span></div>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>"They turn over our Airbnb between guests and it's always guest-ready the same day. Total peace of mind."</p>
+            <div class="who">Priya S. <span>Exchange District</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="book">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Book online</h2>
+          <p>Choose a service, pick a date and time, send your request — we'll confirm within a few hours.</p>
+        </div>
+        <div class="booking-card">
+          <form id="booking-form" novalidate>
+            <div class="field">
+              <label for="f-service">1. Choose a service</label>
+              <select id="f-service" required>
+                <option value="Standard Clean">Standard Clean — from $120</option>
+                <option value="Deep Clean">Deep Clean — from $220</option>
+                <option value="Move-In / Move-Out">Move-In / Move-Out — from $280</option>
+                <option value="Airbnb Turnover">Airbnb Turnover — from $90</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-date">2. Pick a date</label>
+                <input type="date" id="f-date" required />
+              </div>
+              <div class="field">
+                <label for="f-time">3. Pick a time</label>
+                <select id="f-time" required>
+                  <option value="9:00 AM">9:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="1:00 PM">1:00 PM</option>
+                  <option value="3:00 PM">3:00 PM</option>
+                  <option value="5:00 PM">5:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input type="text" id="f-name" autocomplete="name" placeholder="Jane Smith" required />
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone</label>
+                <input type="tel" id="f-phone" autocomplete="tel" placeholder="(204) 555-0123" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Send request</button>
+            <p class="confirm-note">We'll confirm within a few hours.</p>
+          </form>
+          <div class="booking-done" id="booking-done" role="status">
+            <div class="big-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+            </div>
+            <h3>Request received</h3>
+            <p class="summary" id="booking-summary"></p>
+            <p>We'll confirm within a few hours.</p>
+            <p><em>Demo preview — this request wasn't sent anywhere.</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift certificates -->
+    <section class="gift">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Gift a clean home</h2>
+          <p>The gift everyone actually wants. Buy online and send it by email in a minute.</p>
+        </div>
+        <div class="gift-grid">
+          <div class="gift-card">
+            <div class="gift-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8c-2.5 0-4-1.3-4-2.8C8 3.7 9.2 3 10.2 3 11.8 3 12 5 12 8zM12 8c2.5 0 4-1.3 4-2.8C16 3.7 14.8 3 13.8 3 12.2 3 12 5 12 8z"/></svg>
+            </div>
+            <div class="amount">$100</div>
+            <p>$100 toward any clean — a thoughtful treat for a condo or small apartment.</p>
+            <button type="button" class="btn" data-gift="$100">Buy gift certificate</button>
+          </div>
+          <div class="gift-card">
+            <div class="gift-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8c-2.5 0-4-1.3-4-2.8C8 3.7 9.2 3 10.2 3 11.8 3 12 5 12 8zM12 8c2.5 0 4-1.3 4-2.8C16 3.7 14.8 3 13.8 3 12.2 3 12 5 12 8z"/></svg>
+            </div>
+            <div class="amount">$200</div>
+            <p>$200 toward any clean — our most gifted option.</p>
+            <button type="button" class="btn" data-gift="$200">Buy gift certificate</button>
+          </div>
+          <div class="gift-card">
+            <div class="gift-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8c-2.5 0-4-1.3-4-2.8C8 3.7 9.2 3 10.2 3 11.8 3 12 5 12 8zM12 8c2.5 0 4-1.3 4-2.8C16 3.7 14.8 3 13.8 3 12.2 3 12 5 12 8z"/></svg>
+            </div>
+            <div class="amount">$300</div>
+            <p>$300 toward any clean — our largest credit, ideal for a move-in clean or several regular visits.</p>
+            <button type="button" class="btn" data-gift="$300">Buy gift certificate</button>
+          </div>
+        </div>
+        <div class="gift-msg" id="gift-msg" role="status"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Do I need to be home?</summary>
+            <p>No. Most clients aren't home while we clean. Just leave a key, a garage code, or meet us at the door — whatever works for you. We'll lock up when we leave.</p>
+          </details>
+          <details>
+            <summary>Do you bring supplies?</summary>
+            <p>Yes. We bring all cleaning products and equipment, including eco-friendly options. If you prefer we use your products, just let us know when you book.</p>
+          </details>
+          <details>
+            <summary>Which areas do you serve?</summary>
+            <p>All of Winnipeg — including St. Boniface, River Heights, Tuxedo, Charleswood, Transcona, St. Vital and the Exchange District — plus nearby communities. Not sure if we reach you? Send a booking request and ask.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <footer>
+      <p class="brand">Cleaning</p>
+      <p>Local home cleaning in Winnipeg.</p>
+      <div class="social-row">
+        <a href="https://www.instagram.com/your.cleaning" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.9a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+          @your.cleaning
+        </a>
+        <a href="https://www.facebook.com/share/1Fy85HfMkm/?mibextid=wwXIfr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+          Facebook
+        </a>
+      </div>
+      <p class="demo-line">Demo website — prices, photos and reviews shown are samples.</p>
+    </footer>
+
+    <script>
+      (function () {
+        // Booking form: min date = today
+        var dateInput = document.getElementById('f-date');
+        var today = new Date();
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        dateInput.min = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+
+        // Service cards pre-select the booking service
+        var serviceSelect = document.getElementById('f-service');
+        var links = document.querySelectorAll('.book-link[data-service]');
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function () {
+            serviceSelect.value = this.getAttribute('data-service');
+          });
+        }
+
+        // Booking submit: demo confirmation, nothing is sent
+        var form = document.getElementById('booking-form');
+        var done = document.getElementById('booking-done');
+        var summary = document.getElementById('booking-summary');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          var service = serviceSelect.value;
+          var dateVal = dateInput.value;
+          var timeVal = document.getElementById('f-time').value;
+          var niceDate = dateVal;
+          try {
+            niceDate = new Date(dateVal + 'T12:00:00').toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' });
+          } catch (err) { /* keep raw value */ }
+          summary.textContent = service + ' — ' + niceDate + ' at ' + timeVal;
+          form.style.display = 'none';
+          done.style.display = 'block';
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Gift certificates: demo notice
+        var giftMsg = document.getElementById('gift-msg');
+        var giftBtns = document.querySelectorAll('[data-gift]');
+        for (var j = 0; j < giftBtns.length; j++) {
+          giftBtns[j].addEventListener('click', function () {
+            giftMsg.textContent = 'You picked a ' + this.getAttribute('data-gift') + ' gift certificate. Demo preview — checkout opens on the live site, and the certificate is sent by email in a minute.';
+            giftMsg.style.display = 'block';
+            giftMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
